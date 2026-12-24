@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthy Life - Eat Well, Live Better</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="auth">
+    <div class="box">
+      <h1>🌿 Healthy Life</h1>
+      <p>New here? Register first, then log in.</p>
+      <form id="loginForm">
+        <input id="email" type="email" placeholder="Email" required>
+        <input id="password" type="password" placeholder="Password (6 or more characters)" minlength="6" required>
+        <button value="login">Login</button>
+        <button value="register">Register</button>
+      </form>
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <nav class="sidebar">
+    <h2>🌿 Healthy Life</h2>
+    <p>Eat Well, Live Better</p>
+    <button data-page="home" class="active">🏠 Home</button>
+    <button data-page="plans">🥗 Diet Plans</button>
+    <button data-page="planner">📅 Meal Planner</button>
+    <button data-page="recipes">🍲 Recipes</button>
+    <button data-page="water">💧 Water Tracker</button>
+    <button data-page="nutrition">📊 Nutrition</button>
+    <button data-page="profile">👤 Profile</button>
+    <button id="logout">🚪 Logout</button>
+  </nav>
+
+  <main>
+    <input id="search" type="search" placeholder="Search diet plans and recipes...">
+
+    <section id="home" class="page show">
+      <div class="banner">
+        <small id="greet"></small>
+        <h1>Healthy Diet Planner</h1>
+        <p>Welcome! Plan, eat and stay healthy.</p>
+        <button id="explore">Explore Diet Plans</button>
+      </div>
+      <div class="stats">
+        <button data-go="water">💧 Water today<b id="sWater"></b></button>
+        <button data-go="recipes">❤️ Saved recipes<b id="sFav"></b></button>
+        <button data-go="planner">📅 Today’s breakfast<b id="sMeal"></b></button>
+      </div>
+      <p class="box" id="tip"></p>
+    </section>
+
+    <section id="plans" class="page">
+      <h1>Diet Plans</h1>
+      <div class="cards" id="planCards"></div>
+      <div id="planDetail"></div>
+    </section>
+
+    <section id="planner" class="page">
+      <h1>Weekly Meal Planner</h1>
+      <div id="week"></div>
+    </section>
+
+    <section id="recipes" class="page">
+      <h1>Healthy Recipes</h1>
+      <div class="cards" id="recipeCards"></div>
+      <div class="box">
+        <h2>Add your recipe</h2>
+        <form id="recipeForm">
+          <input name="name" placeholder="Recipe name" maxlength="60" required>
+          <select name="type"><option value="nonveg">Non-vegetarian</option><option value="veg">Vegetarian</option><option value="vegan">Vegan</option></select>
+          <input name="time" placeholder="Cooking time, e.g. 20 min" maxlength="20" required>
+          <input name="ingredients" placeholder="Ingredients" maxlength="500" required>
+          <input name="steps" placeholder="Preparation steps" maxlength="1000" required>
+          <label>Photo (JPG, PNG or WEBP, under 2 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <button>Add Recipe</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="water" class="page">
+      <h1>Water Tracker</h1>
+      <h2 id="count"></h2>
+      <progress id="bar" max="8" value="0"></progress><br>
+      <button id="addWater">+ Add Glass</button>
+      <button id="resetWater">Reset</button>
+    </section>
+
+    <section id="nutrition" class="page">
+      <h1>Nutrition</h1>
+      <div id="todayNutrition"></div>
+      <h2 style="margin-top:24px">What each nutrient does</h2>
+      <p class="box"><b>Proteins:</b> help build and repair the body. Dal, eggs, paneer.</p>
+      <p class="box"><b>Carbohydrates:</b> give energy. Rice, roti, ragi.</p>
+      <p class="box"><b>Vitamins:</b> help the body work well. Fruits, vegetables.</p>
+      <p class="box"><b>Minerals:</b> support bones and blood. Greens, milk, pulses.</p>
+      <p class="box"><b>Fibre:</b> helps digestion. Vegetables, whole grains.</p>
+      <p class="box"><b>Healthy fats:</b> give energy and help absorb some vitamins. Nuts, seeds.</p>
+      <p class="box"><b>Water:</b> keeps the body hydrated.</p>
+    </section>
+
+    <section id="profile" class="page">
+      <h1>My Profile</h1>
+      <form id="profileForm">
+        <input id="pName" placeholder="Name" required>
+        <input id="pAge" type="number" min="1" max="120" placeholder="Age">
+        <select id="pFood"><option>Vegetarian</option><option>Non-vegetarian</option><option>Vegan</option></select>
+        <input id="pDiet" placeholder="Dietary preferences">
+        <button>Save Profile</button>
+      </form>
+      <p class="box" id="favList"></p>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
